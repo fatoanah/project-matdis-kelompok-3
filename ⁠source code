@@ -1,0 +1,116 @@
+# project-matdis-kelompok-3
+project-matdis
+jadwal = []
+
+print("======================================")
+print(" PROGRAM PENDETEKSI BENTROK JADWAL")
+print("======================================")
+
+jumlah = int(input("Masukkan jumlah mata kuliah: "))
+
+daftar_hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
+
+# Input data mata kuliah
+for i in range(jumlah):
+    print("\nMata Kuliah ke-", i + 1)
+
+    nama = input("Nama mata kuliah: ")
+
+    # Input hari
+    while True:
+        hari = input("Hari (Senin-Sabtu): ")
+
+        if hari in daftar_hari:
+            break
+        else:
+            print("Nama hari tidak valid! Masukkan kembali.")
+
+    # Input waktu mulai
+    while True:
+        try:
+            waktu_mulai = input("Waktu mulai (contoh 07:30): ")
+            jam, menit = waktu_mulai.split(":")
+
+            jam_mulai = int(jam)
+            menit_mulai = int(menit)
+
+            if 0 <= jam_mulai <= 23 and 0 <= menit_mulai <= 59:
+                mulai = jam_mulai * 60 + menit_mulai
+                break
+            else:
+                print("Waktu tidak valid!")
+
+        except ValueError:
+            print("Format waktu salah! Gunakan format HH:MM.")
+
+    # Input waktu selesai
+    while True:
+        try:
+            waktu_selesai = input("Waktu selesai (contoh 09:10): ")
+            jam, menit = waktu_selesai.split(":")
+
+            jam_selesai = int(jam)
+            menit_selesai = int(menit)
+
+            if 0 <= jam_selesai <= 23 and 0 <= menit_selesai <= 59:
+                selesai = jam_selesai * 60 + menit_selesai
+
+                if selesai > mulai:
+                    break
+                else:
+                    print("Waktu selesai harus setelah waktu mulai!")
+            else:
+                print("Waktu tidak valid!")
+
+        except ValueError:
+            print("Format waktu salah! Gunakan format HH:MM.")
+
+    jadwal.append((nama, hari, mulai, selesai))
+
+
+# Menampilkan seluruh jadwal
+print("\n======================================")
+print("         DAFTAR JADWAL KULIAH")
+print("======================================")
+
+for data in jadwal:
+    nama, hari, mulai, selesai = data
+
+    jam_mulai = str(mulai // 60).zfill(2)
+    menit_mulai = str(mulai % 60).zfill(2)
+
+    jam_selesai = str(selesai // 60).zfill(2)
+    menit_selesai = str(selesai % 60).zfill(2)
+
+    print(nama, "-", hari, "-", jam_mulai + ":" + menit_mulai,
+          "sampai", jam_selesai + ":" + menit_selesai)
+
+
+# Pemeriksaan bentrok jadwal
+print("\n======================================")
+print("       HASIL PEMERIKSAAN JADWAL")
+print("======================================")
+
+ditemukan = False
+
+for i in range(len(jadwal)):
+    for j in range(i + 1, len(jadwal)):
+
+        nama1, hari1, mulai1, selesai1 = jadwal[i]
+        nama2, hari2, mulai2, selesai2 = jadwal[j]
+
+        if (hari1 == hari2 and
+            mulai1 < selesai2 and
+            mulai2 < selesai1):
+
+            durasi = min(selesai1, selesai2) - max(mulai1, mulai2)
+
+            print(nama1, "dan", nama2, "BENTROK")
+            print("Durasi bentrok:", durasi, "menit")
+
+            ditemukan = True
+
+if not ditemukan:
+    print("Tidak ditemukan jadwal yang bentrok.")
+
+print("\nPemeriksaan jadwal selesai.")
